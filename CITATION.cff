@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use these notes, please cite them as below."
+title: "Lean + physics research notes"
+authors:
+  - name: "The authors"
+date-released: "2026-12-17"
+license: CC-BY-4.0
+type: dataset
+abstract: "Research notes and reports on formal verification (Lean 4, Mathlib, Physlib) for physics: a survey of 2025-2026 AI mathematics releases, a reading of a tensor-spectrum preprint, project ideas, an audit of Maxwell's equations and their extensions, and an independent check of a ModMax claim."

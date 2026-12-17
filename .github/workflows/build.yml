@@ -1,0 +1,35 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # This repository contains no Lean project, so there is no `lake build` step.
+      # The checks below keep the published notes portable and the scripts valid.
+
+      - name: No local absolute paths
+        run: |
+          if grep -rnE '/home/|/Users/|C:\\\\Users' --include='*.md' --include='*.py' --include='*.cff' .; then
+            echo "Local absolute path found"; exit 1
+          fi
+
+      - name: No sorry in Lean code blocks
+        run: |
+          # Lean snippets live in fenced ```lean blocks; fail on a `sorry` outside comments.
+          awk '/^```lean/{inb=1; next} /^```/{inb=0} inb && !/^[[:space:]]*--/ && /(^|[^A-Za-z_])sorry([^A-Za-z_]|$)/ {print FILENAME":"FNR": "$0; bad=1} END{exit bad}' $(git ls-files '*.md')
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python scripts compile
+        run: python -m py_compile reports/modmax-scripts/*.py
